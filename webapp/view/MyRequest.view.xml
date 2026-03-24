@@ -1,0 +1,166 @@
+<mvc:View controllerName="attendancesystem.controller.MyRequest"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:t="sap.ui.table"
+    xmlns:l="sap.ui.layout"
+    xmlns:core="sap.ui.core">
+    <Page id="page" showHeader="false">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- Header part -->
+                <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                    <ObjectIdentifier title="11" class="sapUiTinyMarginEnd"/>
+                    <Title text="Remaining Leave" level="H4" class="sapUiMediumMarginEnd" />
+                    <Link text="Leave Balance" />
+                </HBox>
+
+                <!-- Filter Bar -->
+                <Panel class="sapUiNoContentPadding" backgroundDesign="Solid">
+                    <l:Grid defaultSpan="XL3 L3 M3 S12" vSpacing="0" class="sapUiSmallMarginTopBottom">
+                        <VBox>
+                            <Label text="From - To" />
+                            <DateRangeSelection placeholder="01/01/2026-31/12/2026" width="95%" />
+                        </VBox>
+                        <VBox>
+                            <Label text="Request Type" />
+                            <ComboBox placeholder="Select options" width="95%">
+                                <core:Item key="1" text="Paid leave" />
+                                <core:Item key="2" text="Non standard working time" />
+                                <core:Item key="3" text="Working cut side the office/onsite" />
+                                <core:Item key="4" text="Early leave" />
+                            </ComboBox>
+                        </VBox>
+                        <VBox>
+                            <Label text="Request Status" />
+                            <ComboBox placeholder="Select options" width="95%">
+                                <core:Item key="1" text="Approved" />
+                                <core:Item key="2" text="Confirmed" />
+                                <core:Item key="3" text="Rejected" />
+                            </ComboBox>
+                        </VBox>
+                        <HBox alignItems="End" justifyContent="End" class="sapUiTinyMarginTop">
+                            <Button text="Clear" type="Transparent" press=".onClear" class="sapUiSmallMarginEnd"/>
+                            <Button text="Search" type="Emphasized" icon="sap-icon://search" press=".onSearch" />
+                        </HBox>
+                    </l:Grid>
+                </Panel>
+
+                <!-- Data Table -->
+                <t:Table id="requestsTable"
+                    class="sapUiSmallMarginTop"
+                    rows="{viewModel>/visibleData}"
+                    selectionMode="None"
+                    visibleRowCount="10"
+                    enableColumnReordering="true">
+                    <t:columns>
+                        <!-- Column: No -->
+                        <t:Column width="4rem" hAlign="Center" resizable="true">
+                            <Label text="No" />
+                            <t:template>
+                                <Text text="{viewModel>No}" wrapping="false" />
+                            </t:template>
+                        </t:Column>
+
+                        <!-- Column: Request Type -->
+                        <t:Column width="12rem" resizable="true">
+                            <Label text="Request Type" />
+                            <t:template>
+                                <Text text="{viewModel>RequestType}" wrapping="false" />
+                            </t:template>
+                        </t:Column>
+
+                        <!-- Column: Time Request -->
+                        <t:Column width="13rem" hAlign="Center" resizable="true">
+                            <Label text="Time Request" />
+                            <t:template>
+                                <Text text="{viewModel>TimeRequest}" wrapping="false" />
+                            </t:template>
+                        </t:Column>
+
+                        <!-- Column: Partial Day -->
+                        <t:Column width="11rem" hAlign="Center" resizable="true">
+                            <Label text="Partial Day" />
+                            <t:template>
+                                <VBox visible="{= ${viewModel>PartialDayTop} !== '' }">
+                                    <Text text="{viewModel>PartialDayTop}" wrapping="false" />
+                                    <Text text="{viewModel>PartialDayBottom}" wrapping="false" />
+                                </VBox>
+                            </t:template>
+                        </t:Column>
+
+                        <!-- Column: Recurrence -->
+                        <t:Column width="6rem" hAlign="Center" resizable="true">
+                            <Label text="Recurrence" />
+                            <t:template>
+                                <Text text="{viewModel>Recurrence}" wrapping="false" />
+                            </t:template>
+                        </t:Column>
+
+                        <!-- Column: Duration -->
+                        <t:Column width="8rem" hAlign="Center" resizable="true">
+                            <Label text="Duration&#10;(Days/Hours)" />
+                            <t:template>
+                                <Text text="{viewModel>Duration}" wrapping="false" />
+                            </t:template>
+                        </t:Column>
+
+                        <!-- Column: Reason -->
+                        <t:Column width="15rem" resizable="true">
+                            <Label text="Reason" />
+                            <t:template>
+                                <Text text="{viewModel>Reason}" wrapping="false" />
+                            </t:template>
+                        </t:Column>
+
+                        <!-- Column: Approver -->
+                        <t:Column width="7rem" hAlign="Center" resizable="true">
+                            <Label text="Approver" />
+                            <t:template>
+                                <Text text="{viewModel>Approver}" wrapping="false" />
+                            </t:template>
+                        </t:Column>
+
+                        <!-- Column: Delegate To -->
+                        <t:Column width="7rem" hAlign="Center" resizable="true">
+                            <Label text="Delegate To" />
+                            <t:template>
+                                <Text text="{viewModel>DelegateTo}" wrapping="false" />
+                            </t:template>
+                        </t:Column>
+
+                        <!-- Column: Status -->
+                        <t:Column width="8rem" hAlign="Center" resizable="true">
+                            <Label text="Status" />
+                            <t:template>
+                                <ObjectStatus text="{viewModel>StatusText}" state="{viewModel>StatusState}" />
+                            </t:template>
+                        </t:Column>
+                    </t:columns>
+                </t:Table>
+
+                <!-- Footer / Pagination Controls -->
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiMediumMarginTop">
+                    <HBox alignItems="Center">
+                        <Text text="Show" class="sapUiTinyMarginEnd" />
+                        <ComboBox width="5rem" selectedKey="{viewModel>/pageSize}" change=".onPageSizeChange">
+                            <core:Item key="10" text="10" />
+                            <core:Item key="20" text="20" />
+                            <core:Item key="50" text="50" />
+                        </ComboBox>
+                    </HBox>
+                    <HBox alignItems="Center">
+                        <Button icon="sap-icon://slim-arrow-left" type="Transparent" enabled="{viewModel>/prevEnabled}" press=".onPrevPage" />
+                        <Link text="{viewModel>/currentPage}" class="sapUiTinyMarginBeginEnd" />
+                        <Button icon="sap-icon://slim-arrow-right" type="Transparent" enabled="{viewModel>/nextEnabled}" press=".onNextPage" />
+                    </HBox>
+                    <HBox alignItems="Center">
+                        <Text text="Show {viewModel>/startIdx} - {viewModel>/endIdx} of {viewModel>/totalItems} items" class="sapUiMediumMarginEnd" />
+                        <Text text="Page" class="sapUiTinyMarginEnd" />
+                        <Input value="{viewModel>/currentPageInput}" width="3rem" class="sapUiTinyMarginEnd" textAlign="Center" submit=".onPageChange" />
+                        <Text text="of {viewModel>/totalPages}" />
+                    </HBox>
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
