@@ -1,0 +1,140 @@
+<mvc:View controllerName="attendence.controller.Create_Request"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+    <Page id="createPage" title="Create Leave Request" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- Request Type Selection -->
+                <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                    <f:content>
+                        <Label text="Request Type *"/>
+                        <Select id="requestTypeSelect" selectedKey="{createModel>/requestType}" 
+                            change=".onRequestTypeChange" width="100%">
+                            <core:Item key="" text="-- Select Request Type --"/>
+                            <core:Item key="LEAVE" text="Nghỉ phép"/>
+                            <core:Item key="OVERTIME" text="Tăng ca"/>
+                            <core:Item key="SHIFT" text="Đổi ca"/>
+                        </Select>
+                    </f:content>
+                </f:SimpleForm>
+
+                <!-- Form Nghỉ Phép -->
+                <VBox visible="{= ${createModel>/requestType} === 'LEAVE' }">
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                        <f:content>
+                            <Label text="Loại nghỉ phép *"/>
+                            <Select id="leaveTypeSelect" selectedKey="{createModel>/leaveType}" width="100%">
+                                <core:Item key="" text="-- Select --"/>
+                                <core:Item key="0002" text="Sick Leave"/>
+                                <core:Item key="0006" text="Annual Leave"/>
+                                <core:Item key="0003" text="Personal Leave"/>
+                            </Select>
+
+                            <Label text="Từ ngày *"/>
+                            <DatePicker id="leaveFromDate" value="{createModel>/leaveFromDate}" 
+                                displayFormat="dd/MM/yyyy"/>
+
+                            <Label text="Đến ngày *"/>
+                            <DatePicker id="leaveToDate" value="{createModel>/leaveToDate}" 
+                                displayFormat="dd/MM/yyyy"/>
+
+                            <Label text="Lí do *"/>
+                            <ComboBox id="leaveReason" value="{createModel>/leaveReason}" 
+                                items="{createModel>/reasonList}" width="100%">
+                                <core:Item key="{key}" text="{text}"/>
+                            </ComboBox>
+                        </f:content>
+                    </f:SimpleForm>
+                </VBox>
+
+                <!-- Form Tăng Ca -->
+                <VBox visible="{= ${createModel>/requestType} === 'OVERTIME' }">
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                        <f:content>
+                            <Label text="Ngày tăng ca *"/>
+                            <DatePicker id="otDate" value="{createModel>/otDate}" 
+                                displayFormat="dd/MM/yyyy"/>
+
+                            <Label text="Từ giờ *"/>
+                            <TimePicker id="otFromTime" value="{createModel>/otFromTime}" 
+                                displayFormat="HH:mm"/>
+
+                            <Label text="Đến giờ *"/>
+                            <TimePicker id="otToTime" value="{createModel>/otToTime}" 
+                                displayFormat="HH:mm"/>
+
+                            <Label text="Lí do *"/>
+                            <ComboBox id="otReason" value="{createModel>/otReason}" 
+                                items="{createModel>/reasonList}" width="100%">
+                                <core:Item key="{key}" text="{text}"/>
+                            </ComboBox>
+                        </f:content>
+                    </f:SimpleForm>
+                </VBox>
+
+                <!-- Form Đổi Ca -->
+                <VBox visible="{= ${createModel>/requestType} === 'SHIFT' }">
+                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout">
+                        <f:content>
+                            <Label text="Ngày ca muốn đổi *"/>
+                            <DatePicker id="shiftDate" value="{createModel>/shiftDate}" 
+                                displayFormat="dd/MM/yyyy"/>
+
+                            <Label text="Ca cũ *"/>
+                            <Select id="shiftOld" selectedKey="{createModel>/shiftOld}" width="100%"
+                                change=".onShiftOldChange">
+                                <core:Item key="" text="-- Select --"/>
+                                <core:Item key="CA1" text="Ca 1 (6:00 - 14:00)"/>
+                                <core:Item key="CA2" text="Ca 2 (14:00 - 22:00)"/>
+                                <core:Item key="CA3" text="Ca 3 (22:00 - 6:00)"/>
+                            </Select>
+
+                            <Label text="Người đổi ca *"/>
+                            <Select id="shiftPartner" selectedKey="{createModel>/shiftPartner}" width="100%">
+                                <core:Item key=""/>
+                            </Select>
+
+                            <Label text="Lí do *"/>
+                            <ComboBox id="shiftReason" value="{createModel>/shiftReason}" 
+                                items="{createModel>/reasonList}" width="100%">
+                                <core:Item key="{key}" text="{text}"/>
+                            </ComboBox>
+                        </f:content>
+                    </f:SimpleForm>
+                </VBox>
+
+                <!-- Approve Status Table -->
+                <Text text="Approve Status" class="sapUiMediumMarginTop sapUiBold"/>
+                <Table id="approveTable" items="{createModel>/approvers}">
+                    <columns>
+                        <Column width="30%"><Text text="Tên người approve"/></Column>
+                        <Column width="30%"><Text text="Chức vụ"/></Column>
+                        <Column width="40%">
+                            <Text text="Status"/>
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{createModel>approverName}"/>
+                                <Text text="{createModel>position}"/>
+                                <Select selectedKey="{createModel>status}">
+                                    <core:Item key="PENDING" text="Pending"/>
+                                    <core:Item key="APPROVED" text="Approved"/>
+                                    <core:Item key="REJECTED" text="Rejected"/>
+                                </Select>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                <!-- Action Buttons -->
+                <HBox justifyContent="End" class="sapUiMediumMarginTop">
+                    <Button id="submitBtn" text="Submit" type="Emphasized" press=".onSubmit"/>
+                    <Button id="cancelBtn" text="Cancel" press=".onCancel" 
+                        class="sapUiSmallMarginStart"/>
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

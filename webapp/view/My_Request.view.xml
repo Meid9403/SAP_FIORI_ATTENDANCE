@@ -1,0 +1,98 @@
+<mvc:View controllerName="attendence.controller.My_Request"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Page id="page" title="My Request">
+        <content>
+            <!-- Header Section with Total Count and Create Button -->
+            <VBox id="headerVBox" class="sapUiSmallMargin">
+                <HBox id="headerHBox" alignItems="Center" justifyContent="SpaceBetween">
+                    <HBox id="totalCountHBox" alignItems="Center">
+                        <Text id="totalRecordLabel" text="Total Records: " class="sapUiMediumMarginEnd"/>
+                        <Text id="totalRecordCount" text="{view>/totalCount}" class="sapUiLargeMarginEnd"/>
+                    </HBox>
+                    <Button id="createButton" text="Create Leave Request" type="Emphasized" 
+                        press=".onCreateLeaveRequest" icon="sap-icon://add"/>
+                </HBox>
+            </VBox>
+
+            <!-- Table with Leave Request Data -->
+            <Table id="leaveRequestTable" items="{path: 'view>/items'}" 
+                class="sapUiResponsiveMargin">
+                <headerToolbar>
+                    <Toolbar id="tableToolbar">
+                        <Title id="tableTitle" text="Leave Requests" level="H2"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column id="col1" width="5%">
+                        <Text id="colHeader1" text="No."/>
+                    </Column>
+                    <Column id="col2" width="12%">
+                        <Text id="colHeader2" text="Request Type"/>
+                    </Column>
+                    <Column id="col3" width="14%">
+                        <Text id="colHeader3" text="From - To Date"/>
+                    </Column>
+                    <Column id="col4" width="10%">
+                        <Text id="colHeader4" text="Duration"/>
+                    </Column>
+                    <Column id="col5" width="12%">
+                        <Text id="colHeader5" text="Status"/>
+                    </Column>
+                    <Column id="col6" width="14%">
+                        <Text id="colHeader6" text="Supervisor"/>
+                    </Column>
+                    <Column id="col7" width="14%">
+                        <Text id="colHeader7" text="Approver"/>
+                    </Column>
+                    <Column id="col8" width="19%">
+                        <Text id="colHeader8" text="Note"/>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem id="tableRow">
+                        <cells>
+                            <Text id="cell1" text="{view>rowNumber}"/>
+                            <Button id="cell2" text="{view>atext}" type="Transparent" press=".onRequestTypePress"/>
+                            <Text id="cell3" text="{parts: [{path: 'view>begda'}, {path: 'view>endda'}], 
+                                formatter: '.formatDateRange'}"/>
+                            <Text id="cell4" text="{view>abwtg} day(s)"/>
+                            <ObjectStatus id="cell5" text="{view>StatusText}" 
+                                state="{path: 'view>StatusState', 
+                                formatter: '.formatStatusState'}"/>
+                            <Text id="cell6" text="{view>SupervisorName}"/>
+                            <Text id="cell7" text="{view>ApproverName}"/>
+                            <Text id="cell8" text="{view>ManualNote}" wrapping="true"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+            <!-- Pagination Footer -->
+            <VBox id="paginationVBox" class="sapUiSmallMargin">
+                <HBox id="paginationMainHBox" alignItems="Center" justifyContent="SpaceBetween">
+                    <HBox id="pageSizeHBox" alignItems="Center">
+                        <Label id="pageSizeLabel" text="Show items per page: " class="sapUiMediumMarginEnd"/>
+                        <Select id="pageSize" selectedKey="10" 
+                            change=".onPageSizeChange">
+                            <core:Item id="item5" key="5" text="5"/>
+                            <core:Item id="item10" key="10" text="10"/>
+                            <core:Item id="item20" key="20" text="20"/>
+                            <core:Item id="item50" key="50" text="50"/>
+                        </Select>
+                    </HBox>
+                    <HBox id="navigationHBox" alignItems="Center" class="sapUiSmallMarginTop">
+                        <Button id="prevButton" icon="sap-icon://navigation-left-arrow" type="Transparent" 
+                            press=".onPreviousPage" enabled="{view>/hasPrevious}"/>
+                        <Text id="pageInfo" text="Page {view>/currentPage} of {view>/totalPages}" 
+                            class="sapUiSmallMarginStart sapUiSmallMarginEnd"/>
+                        <Button id="nextButton" icon="sap-icon://navigation-right-arrow" type="Transparent" 
+                            press=".onNextPage" enabled="{view>/hasNext}"/>
+                    </HBox>
+                    <Text id="itemsInfo" text="Shown {view>/startRecord}-{view>/endRecord} of {view>/totalCount} items" 
+                        class="sapUiSmallMarginTop"/>
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,141 @@
+{
+  "_version": "1.48.0",
+  "sap.app": {
+    "id": "attendence",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.21.0",
+      "toolsId": "fb5ac63b-8618-4d6d-b366-04f8454ac164"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZODATA_ATTENDANCE_SYSTEM_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.108.33",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "attendence.i18n.i18n"
+        }
+      },
+      "My_Request_Model": {
+        "dataSource": "mainService",
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "useBatch": false
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "attendence.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "myRequest",
+          "pattern": "",
+          "target": [
+            "TargetMy_Request"
+          ]
+        },
+        {
+          "name": "myRequestRoute",
+          "pattern": "myRequest",
+          "target": [
+            "TargetMy_Request"
+          ]
+        },
+        {
+          "name": "createRequest",
+          "pattern": "createRequest",
+          "target": [
+            "TargetCreate_Request"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMy_Request": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "My_Request",
+          "viewName": "My_Request"
+        },
+        "TargetCreate_Request": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "Create_Request",
+          "viewName": "Create_Request"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "attendence.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}
